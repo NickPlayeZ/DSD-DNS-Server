@@ -137,7 +137,7 @@
    {
       "type":"a",
       "name":"nas.nintendowifi.net",
-      "value":"104.248.0.110"
+      "value":"178.62.43.212"
    },
    {
       "type":"a",
@@ -247,7 +247,7 @@
    {
       "type":"a",
       "name":"ts.sudomemo.net",
-      "value":"104.21.49.98"
+      "value":"172.67.161.155"
    },
    {
       "type":"a",
@@ -283,5 +283,5 @@
       "type":"a",
       "name":"wus.wapp.wii.com",
       "value":"152.70.198.159"
-   }
+   },
 ]
