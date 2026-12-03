@@ -49,7 +49,7 @@ SERIAL = int((datetime.utcnow() - EPOCH).total_seconds())
 MY_IP = get_ip()
 
 print("+===============================+")
-print("|    DSD DNS Fork      |")
+print("|             DSD DNS Fork      |")
 print("|          Version " + DSDDNSSERVER_VERSION + "          |")
 print("+===============================+\n")
 
@@ -59,10 +59,10 @@ print("#### How To Use ####\n")
 print("First, make sure that your DS is connected to the same network as this computer.")
 
 print("\nHere are the settings you need to type in on your DS in the DNS section of the connection settings:\n")
-print(":---------------------------:")
+print(":------------------------------------------:")
 print("  Primary DNS:  ",MY_IP  )
 print("  Secondary DNS: 1.1.1.1")
-print(":---------------------------:")
+print(":------------------------------------------:")
 
 print("#### Getting Help ####\n")
 print("Need help? Visit our Discord server https://discord.gg/Nyb5JWpMAT \n")
