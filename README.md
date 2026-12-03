@@ -1,22 +1,17 @@
-RiiConnect24 DNS Server [![Actions Status](https://github.com/RiiConnect24/DNS-Server/workflows/Build/badge.svg)](https://github.com/RiiConnect24/DNS-Server/actions)
+DSD DNS Server [![Build Status](https://github.com/NickPlayeZ/DSD-DNS-Server/actions/workflows/main.yml/badge.svg)](https://github.com/NickPlayeZ/DSD-DNS-Server/actions/workflows/main.yml)
 ===
 
-This DNS Server will run locally on your computer and allow your Wii to connect to RiiConnect24 servers even if your ISP blocks connections to our DNS Server. When you use the DNS on your Wii or with this app, it also enhances the use of services such as Wiimmfi. This tool can also be used as a DNS server for Nintendo DS games.
+This DNS Server will run locally on your computer and allow your DS to connect to Dual Screen Duels servers, even if your ISP blocks connections to our DNS Server.
 
 ## Setup
 
-Setup process is the same as shown on our guide
-https://wii.guide/riiconnect24 
-
-You will only need to change DNS Settings in your Wii.
-
-First, make sure that your Wii is connected to the same network as your computer is.
+First, make sure that your DS is connected to the same network as this computer.
 
 **If you use Pi-hole, please see [Setting up Pi-hole](#Setting-up-Pi-hole)**
 
 # Running on Windows:
 
-Run the .exe provided [on the releases page](https://github.com/Mythra/DNS-Server/releases). If your antivirus notifies you about the .exe file, allow it and run it. If it doesn't work, you should also allow communication for this this .exe in your firewall settings.
+Run the .exe provided [on the releases page](https://github.com/NickPlayeZ/DSD-DNS-Server/releases). If your antivirus notifies you about the .exe file, allow it and run it. If it doesn't work, you should also allow communication for this this .exe in your firewall settings.
 
 # Running on Linux/macOS:
 
@@ -26,15 +21,15 @@ You will need to install Python 3 and run these commands in the Terminal.
 
 To run it, simply type in:
 
-> sudo python3 RiiConnect24-DNS-Server.py
+> sudo python3 DSD-DNS-Server.py
 
 Replace `python3` with the name/path to your Python binary if necessary
 
 # How to use it?
 
-After starting the program, it will download the current list of the DNS Addresses to forward and will run. 
+By default, the server downloads the DNS records from this repository when it starts.
 
-On screen, you will see the IP Address assigned to your computer by the DHCP Server on your NAT (router).
+The server window displays your PC's local IP address as the Primary DNS.
 
 If your Wii is connected to the same network as your PC, it will be able to connect to the server on your PC.
 
@@ -46,22 +41,31 @@ If your Wii is connected to the same network as your PC, it will be able to conn
 
 # Compiling on Windows
 
-To compile this app on Windows, you will need to run these two commands (Important: Pyinstaller currently fails to build with Python 3.8, use Python 3.7.5):
->pip install dnslib requests pyinstaller
+From the project directory on Windows, run these commands:
 
-Once it's done installing, run:
->pyinstaller RiiConnect24-DNS-Server.spec
+```powershell
+python -m pip install -r requirements.txt pyinstaller
+python -m PyInstaller DSD-DNS-Server.spec
+```
 
-| Tip: You may need to edit RiiConnect24-DNS-Server_v1.0.spec so the compiling process works on your computer.
+The executable is built at `dist/dsd-dns-server.exe`.
 
 # Setting up Pi-hole
 
-On the server running Pi-hole, run the following command:
+### Pi-hole v5
+
+On the Pi-hole server, append the DSD DNS records and reload the DNS service:
 
 ```bash
-curl https://raw.githubusercontent.com/RiiConnect24/DNS-Server/master/dns_zones-hosts.txt >> /etc/pihole/custom.list
+curl -fsSL https://raw.githubusercontent.com/NickPlayeZ/DSD-DNS-Server/master/dns_zones-hosts.txt >> /etc/pihole/custom.list
+pihole restartdns
 ```
-RiiConnect24 domains will be listed on Pi-hole webpage menu under "Local DNS Records".
+
+Run the commands once from a shell with permission to write to `/etc/pihole/custom.list`. If you already imported an older list, remove any old records for the same hostnames first.
+
+### Pi-hole v6
+
+Open the [DSD hosts list](https://raw.githubusercontent.com/NickPlayeZ/DSD-DNS-Server/master/dns_zones-hosts.txt) and add each hostname and its IP address under **Local DNS Records** in the Pi-hole web interface.
 
 # Need more help?
-You can talk to us over on the [RiiConnect24 Discord server](https://discord.gg/b4Y7jfD), where people can try and help you out!
+You can talk to us over on the [Dual Screen Duels Discord server](https://discord.gg/Nyb5JWpMAT), where people can try and help you out!
