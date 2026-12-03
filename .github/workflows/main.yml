@@ -6,22 +6,24 @@ jobs:
   Build:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macOS-latest]
+        os: [windows-latest, ubuntu-latest, macos-latest]
 
     steps:
     - name: Obtain latest version of the repository
-      uses: actions/checkout@v1
+      uses: actions/checkout@v4
     - name: Set up Python 3
-      uses: actions/setup-python@v1
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.x'
+        python-version: '3.12'
     - name: Install requirements with PIP
-      run: pip install dnslib requests pyinstaller
+      run: python -m pip install -r requirements.txt 'pyinstaller>=6,<7'
     - name: Build DNS-Server
-      run: pyinstaller --onefile DSD-DNS-Server.spec
+      run: python -m PyInstaller DSD-DNS-Server.spec
     - name: Publish Build Artifacts
-      uses: actions/upload-artifact@master
+      uses: actions/upload-artifact@v4
       with:
         name: ${{ matrix.os }}
         path: dist
+        if-no-files-found: error

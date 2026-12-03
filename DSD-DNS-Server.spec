@@ -1,7 +1,6 @@
 # -*- mode: python -*-
 
-block_cipher = None
-
+import sys
 
 a = Analysis(['DSD-DNS-Server.py'],
              pathex=[],
@@ -11,16 +10,11 @@ a = Analysis(['DSD-DNS-Server.py'],
              hookspath=[],
              runtime_hooks=[],
              excludes=[],
-             win_no_prefer_redirects=False,
-             win_private_assemblies=False,
-             cipher=block_cipher,
              noarchive=False)
-pyz = PYZ(a.pure, a.zipped_data,
-             cipher=block_cipher)
+pyz = PYZ(a.pure)
 exe = EXE(pyz,
           a.scripts,
           a.binaries,
-          a.zipfiles,
           a.datas,
           [],
           name='dsd-dns-server',
@@ -29,4 +23,5 @@ exe = EXE(pyz,
           strip=False,
           upx=True,
           runtime_tmpdir=None,
-          console=True , icon='dsd.ico')
+          console=True,
+          icon='dsd.ico' if sys.platform == 'win32' else None)
