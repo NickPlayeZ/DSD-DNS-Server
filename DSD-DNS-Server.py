@@ -49,7 +49,7 @@ SERIAL = int((datetime.utcnow() - EPOCH).total_seconds())
 MY_IP = get_ip()
 
 print("+===============================+")
-print("|             DSD DNS Fork      |")
+print("|          DSD DNS Fork         |")
 print("|          Version " + DSDDNSSERVER_VERSION + "          |")
 print("+===============================+\n")
 
