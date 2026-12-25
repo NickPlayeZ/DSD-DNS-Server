@@ -46,6 +46,16 @@
    },
    {
       "type":"a",
+      "name":"pkgdsprod.nintendo.co.jp",
+      "value":"129.159.219.18"
+   },
+   {
+      "type":"a",
+      "name":"pkvldtprod.nintendo.co.jp",
+      "value":"129.159.219.18"
+   },
+   {
+      "type":"a",
       "name":"ugo.hatena.ne.jp",
       "value":"129.159.219.18"
    },

@@ -7,5 +7,7 @@
 129.159.219.18 ko-ds.pokemon-gl.com
 129.159.219.18 maintenance.hatena.ne.jp
 129.159.219.18 nas.nintendowifi.net
+129.159.219.18 pkgdsprod.nintendo.co.jp
+129.159.219.18 pkvldtprod.nintendo.co.jp
 129.159.219.18 ugo.hatena.ne.jp
 129.159.219.18 ugomemo.hatena.ne.jp
