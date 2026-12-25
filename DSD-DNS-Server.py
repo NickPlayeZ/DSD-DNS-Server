@@ -178,6 +178,14 @@ for zone in zones:
 
 print("[INFO] DNS information has been downloaded successfully.")
 
+# Names the DS games use. All of them go to the DSD server, never to the old Nintendo addresses.
+DSD_DOMAINS = ("nintendowifi.net", "nintendo.net", "gamespy.com", "pokemon-gl.com",
+               "pkgdsprod.nintendo.co.jp", "pkvldtprod.nintendo.co.jp")
+
+def is_dsd_name(qname):
+    name = str(qname).rstrip(".").lower()
+    return any(name == d or name.endswith("." + d) for d in DSD_DOMAINS)
+
 class Resolver:
     def __init__(self):
         self.zones = {DNSLabel(k): v for k, v in ZONES.items()}
@@ -205,7 +213,7 @@ class Resolver:
                         found = True
                         break
             if not found:
-                if "nintendowifi.net" in str(request.q.qname):
+                if is_dsd_name(request.q.qname):
                     reply.add_answer(RR(str(request.q.qname),QTYPE.A,rdata=A("129.159.219.18"),ttl=60))
                 else:
                     reply.add_answer(RR(str(request.q.qname),QTYPE.A,rdata=A(socket.gethostbyname_ex(str(request.q.qname))[2][0]),ttl=60))
