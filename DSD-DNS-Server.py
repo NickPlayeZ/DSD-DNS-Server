@@ -178,6 +178,16 @@ for zone in zones:
 
 print("[INFO] DNS information has been downloaded successfully.")
 
+DSD_FALLBACK_DOMAINS = tuple(DNSLabel(domain) for domain in (
+    "nintendowifi.net",
+    "nintendo.net",
+    "gamespy.com",
+    "pokemon-gl.com",
+    "pkgdsprod.nintendo.co.jp",
+    "pkvldtprod.nintendo.co.jp",
+))
+
+
 class Resolver:
     def __init__(self):
         self.zones = {DNSLabel(k): v for k, v in ZONES.items()}
@@ -205,7 +215,7 @@ class Resolver:
                         found = True
                         break
             if not found:
-                if "nintendowifi.net" in str(request.q.qname):
+                if any(request.q.qname.matchSuffix(domain) for domain in DSD_FALLBACK_DOMAINS):
                     reply.add_answer(RR(str(request.q.qname),QTYPE.A,rdata=A("129.159.219.18"),ttl=60))
                 else:
                     reply.add_answer(RR(str(request.q.qname),QTYPE.A,rdata=A(socket.gethostbyname_ex(str(request.q.qname))[2][0]),ttl=60))
